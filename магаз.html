@@ -1,37 +1,199 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <title>Crypto curses</title>
-    <style>
-        header h1 {
-            text-align: center;
-        }
+  <meta charset="UTF-8">
+  <title>Crypto Courses</title>
+  <style>
+    html, body {
+  height: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #0f0f0f;
+}
+body {
+  width: 100vw;
+  overflow-x: hidden;
+}
+    body {
+      font-family: "DM Sans", sans-serif;
+      margin: 0;
+      color: #ffffff;
+      background-image: url('background.png'); /* Вкажіть назву вашого фото */
+      background-size:2220px;
+      background-position: center;
+      background-repeat: repeat;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+  background-image: url('background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat:repeat;
+}
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo img {
+      width: 32px;
+      height: 32px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    nav a {
+      color: #c2b6ff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #ffffff;
+    }
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    .auth-buttons button {
+      margin-left: 10px;
+      padding: 8px 16px;
+      background-color: #7f5af0;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .auth-buttons button:hover {
+      background-color: #6a48e0;
+    }
+    .auth-buttons button:nth-child(2) {
+  background-color: transparent;
+  color: #c2b6ff;
+  border: 2px solid #7f5af0;
+}
+
+.auth-buttons button:nth-child(2):hover {
+  background-color: rgba(127, 90, 240, 0.15);
+  color: #fff;
+}
+    .cart-icon-link {
+      position: absolute;
+      top: 20px;
+      right: 0;
+      text-decoration: none;
+      color: #c2b6ff;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      z-index: 100;
+      transition: color 0.2s;
+    }
+    .cart-icon-link:hover {
+      color: #7f5af0;
+    }
+    .cart-icon-svg {
+      width: 32px;
+      height: 32px;
+      margin-right: 6px;
+    }
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .hero-text {
+      max-width: 600px;
+    }
+    .hero-text h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: #c2b6ff;
+    }
+    .hero-text h5 {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #e0d9ff;
+    }
+    .hero-image img {
+      width: 300px;
+      height: auto;
+    }
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px 10px;
+    }
+    }
     </style>
     <script>
-        if (!localStorage.getItem('registered')) {
-            window.location.href = "register.html";
-        }
+    if (!localStorage.getItem('registered')) {
+    window.location.href = "register.html";
+    }
     </script>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
-        <h1> Welcome to our website 
-            with current ways to earn money </h1>
-    </header>
+  <div style="display: flex; align-items: center; gap: 24px;">
+    <div class="logo">
+      <img src="logo.png" alt="Logo" style="width:32px; height:32px;">
+    </div>
     <nav>
-        <ul>
-            <li><a href="#"> Main </a></li>
-            <li><a href="catalog.html">catalog</a></li>
-            <li><a href="#"> </a></li>
-        </ul>
+      <a href="catalog.html">Courses</a>
+      <a href="#">About us</a>
+      <a href="#">Contacts</a>
     </nav>
-    <main>
-        <h2>about</h2>
-        <p> in this sit you can find various ways to earn money from home.</p>
-    </main>
-    <footer>
-        <p>&copy; </p>
-    </footer>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px; position: relative;">
+    <a href="cart.html" class="cart-icon-link" title="Перейти до кошика" style="position:static;">
+      <svg class="cart-icon-svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="9" cy="21" r="1.5"/>
+        <circle cx="19" cy="21" r="1.5"/>
+        <path d="M2 3h2l2.4 12.3a2 2 0 0 0 2 1.7h7.2a2 2 0 0 0 2-1.7L20 6H6"/>
+      </svg>
+    </a>
+    <div class="auth-buttons">
+      <button onclick="window.location.href='register.html'">Sign up</button>
+      <button onclick="window.location.href='register.html'">Log in</button>
+    </div>
+  </div>
+</header>
+    <section class="hero">
+    <div class="hero-text">
+      <h1>Crypto courses</h1>
+      <h5>
+        Our website is a complete learning space dedicated to teaching you how to sell cryptocurrency with clarity, safety, and confidence in mind. In our world of digital assets, buying is the first step — knowing how and when to sell is what determines real success.
+        <br><br>
+        Our courses are designed to guide you through every stage of the process, from understanding market behavior and recognizing the right time to exit, to executing secure transactions and protecting your profits.
+        <br><br>
+        The lessons are created by professionals with years of trading and teaching experience, combining theory with practice to give you practical skills that immediately result in overwhelming win rates.
+      </h5>
+    </div>
+    <div>
+      <img src="Ethereum.WEBP" alt="Ethereum Logo" style="width:700px; margin-right: -100px; height:auto;">
+    </div>
+  </section>
+  
 </body>
 </html>

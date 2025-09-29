@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Оплата карткою</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .payment-container {
+            max-width: 400px;
+            margin: 60px auto;
+            padding: 32px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: #fafbfc;
+        }
+        h2 { text-align: center; }
+        label { display: block; margin-top: 18px; }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0078d7;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            margin-top: 24px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <h2>Оплата карткою</h2>
+        <form id="cardForm" autocomplete="off">
+            <label>
+                Номер картки
+                <input type="text" maxlength="19" pattern="\d{16,19}" required placeholder="0000 0000 0000 0000" inputmode="numeric" id="cardNumber">
+            </label>
+            <label>
+                Термін дії (MM/YY)
+                <input type="text" maxlength="5" pattern="\d{2}/\d{2}" required placeholder="MM/YY" id="cardExpiry">
+            </label>
+            <label>
+                CVV
+                <input type="text" maxlength="4" pattern="\d{3,4}" required placeholder="CVV" id="cardCVV">
+            </label>
+            <button type="submit">Підтвердити покупку</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById('cardForm').onsubmit = function(e) {
+            e.preventDefault();
+            // Простий валідаційний приклад
+            alert('Дякуємо за покупку! Ваш платіж успішно проведено.');
+            localStorage.removeItem('cart');
+            window.location.href = "магаз.html";
+        };
+    </script>
+</body>
+</html>

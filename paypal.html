@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Оплата через PayPal</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .paypal-container {
+            max-width: 400px;
+            margin: 60px auto;
+            padding: 32px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: #fafbfc;
+            text-align: center;
+        }
+        h2 { margin-bottom: 24px; }
+    </style>
+</head>
+<body>
+    <div class="paypal-container">
+        <h2>Оплата через PayPal</h2>
+        <div id="paypal-button-container"></div>
+    </div>
+    <!-- Підключення PayPal SDK (замініть "sb" на свій client-id для production) -->
+    <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
+    <script>
+        // Отримати суму з кошика (приклад: підсумок усіх товарів)
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        let total = cart.reduce((sum, item) => {
+            let price = parseFloat(item.price.replace(/[^0-9.]/g, ''));
+            return sum + price * item.quantity;
+        }, 0);
+
+        // Відображення PayPal кнопки
+        paypal.Buttons({
+            createOrder: function(data, actions) {
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: {
+                            value: total.toFixed(2) || '1.00' // мінімум 1.00 USD для тесту
+                        }
+                    }]
+                });
+            },
+            onApprove: function(data, actions) {
+                return actions.order.capture().then(function(details) {
+                    localStorage.removeItem('cart');
+                    alert('Дякуємо, ' + details.payer.name.given_name + '! Оплата успішна.');
+                    window.location.href = "магаз.html";
+                });
+            }
+        }).render('#paypal-button-container');
+    </script>
+</body>
+</html>

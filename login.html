@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url('your-background.jpg'); /* 🔁 Замініть на своє фото */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .login-container {
+      background-color: rgba(15, 15, 30, 0.85);
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 0 20px rgba(180, 142, 255, 0.3);
+    }
+    .logo {
+      width: 60px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      color: #b48eff;
+      margin-bottom: 30px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 2px solid #b48eff;
+      border-radius: 8px;
+      background-color: #1a1a2e;
+      color: #fff;
+      font-size: 1rem;
+    }
+    input::placeholder {
+      color: #aaa;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #b48eff;
+      border: none;
+      border-radius: 8px;
+      color: #0f0f0f;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #9c70ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <img src="https://cryptologos.cc/logos/ethereum-eth-logo.png" alt="Ethereum Logo" class="logo" />
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="login" placeholder="Email / Phone Number" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Sign In</button>
+    </form>
+  </div>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      localStorage.setItem('registered', 'true');
+      window.location.href = "магаз.html";
+    });
+  </script>
+</body>
+</html>

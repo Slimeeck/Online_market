@@ -1,72 +1,278 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <title>Каталог товарів</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-        }
-        .catalog-container {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 24px;
-        }
-        h2 {
-            text-align: center;
-        }
-        .product-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 24px;
-            justify-content: center;
-        }
-        .product {
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            padding: 16px;
-            width: 220px;
-            text-align: center;
-        }
-        .product img {
-            max-width: 100%;
-            height: 120px;
-            object-fit: cover;
-            margin-bottom: 12px;
-        }
-        .product-title {
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
-        .product-price {
-            color: #0078d7;
-            margin-bottom: 8px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>Catalog | Crypto Courses</title>
+  <style>
+    html, body {
+      height: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      background-color: #0f0f0f;
+    }
+    body {
+      width: 100vw;
+      overflow-x: hidden;
+      font-family: "DM Sans", sans-serif;
+      color: #ffffff;
+      background-image: url('background.png');
+      background-size: 2220px;
+      background-position: center;
+      background-repeat: repeat;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-image: url('background.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: repeat;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo img {
+      width: 32px;
+      height: 32px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    nav a {
+      color: #c2b6ff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #ffffff;
+    }
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    .auth-buttons button {
+      margin-left: 10px;
+      padding: 8px 16px;
+      background-color: #7f5af0;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .auth-buttons button:hover {
+      background-color: #6a48e0;
+    }
+    .auth-buttons button:nth-child(2) {
+      background-color: transparent;
+      color: #c2b6ff;
+      border: 2px solid #7f5af0;
+    }
+    .auth-buttons button:nth-child(2):hover {
+      background-color: rgba(127, 90, 240, 0.15);
+      color: #fff;
+    }
+    .cart-icon-link {
+      position: absolute;
+      top: 20px;
+      right: 0;
+      text-decoration: none;
+      color: #c2b6ff;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      z-index: 100;
+      transition: color 0.2s;
+    }
+    .cart-icon-link:hover {
+      color: #7f5af0;
+    }
+    .cart-icon-svg {
+      width: 32px;
+      height: 32px;
+      margin-right: 6px;
+    }
+    .catalog-section {
+      max-width: 1200px;
+      margin: 60px auto 0 auto;
+      padding: 40px;
+      background: rgba(26,26,26,0.98);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(180,142,255,0.12);
+    }
+    .catalog-title {
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: #c2b6ff;
+      text-align: left;
+    }
+    .catalog-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      margin-top: 32px;
+    }
+    .catalog-item {
+      background: #181828;
+      border: 2px solid #b48eff;
+      border-radius: 16px;
+      padding: 32px 24px;
+      color: #fff;
+      box-shadow: 0 2px 16px rgba(180,142,255,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: box-shadow 0.2s;
+    }
+    .catalog-item:hover {
+      box-shadow: 0 4px 32px rgba(180,142,255,0.18);
+    }
+    .item-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #c2b6ff;
+      margin-bottom: 12px;
+    }
+    .item-desc {
+      font-size: 1rem;
+      color: #e0d9ff;
+      margin-bottom: 18px;
+    }
+    .item-price {
+      font-size: 1.2rem;
+      color: #4fff8f;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+    .item-buy {
+      padding: 10px 28px;
+      background: #b48eff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: auto;
+    }
+    .item-buy:hover {
+      background: #7f5af0;
+    }
+    @media (max-width: 768px) {
+      .catalog-section {
+        padding: 16px;
+      }
+      .catalog-title {
+        font-size: 32px;
+      }
+      .catalog-list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px 10px;
+      }
+    }
+  </style>
+  <script>
+    if (!localStorage.getItem('registered')) {
+      window.location.href = "register.html";
+    }
+    // Демо-каталог
+    const catalog = [
+      {
+        title: "Crypto Trading Basics",
+        desc: "Learn the fundamentals of crypto trading, exchanges, wallets, and security.",
+        price: 49
+      },
+      {
+        title: "Advanced Technical Analysis",
+        desc: "Master chart patterns, indicators, and strategies for successful trading.",
+        price: 99
+      },
+      {
+        title: "Risk Management & Psychology",
+        desc: "Control your emotions and risks to maximize profits and minimize losses.",
+        price: 79
+      },
+      {
+        title: "DeFi & NFT Essentials",
+        desc: "Explore decentralized finance, NFT markets, and new earning opportunities.",
+        price: 59
+      }
+    ];
+    function addToCart(idx) {
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const item = catalog[idx];
+      // Якщо вже є такий курс у кошику, збільшуємо кількість
+      const found = cart.find(c => c.title === item.title);
+      if (found) {
+        found.quantity += 1;
+      } else {
+        cart.push({ title: item.title, price: item.price + '', quantity: 1 });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert('Course added to cart!');
+    }
+    window.onload = function() {
+      const list = document.getElementById('catalogList');
+      list.innerHTML = catalog.map((item, idx) => `
+        <div class="catalog-item">
+          <div class="item-title">${item.title}</div>
+          <div class="item-desc">${item.desc}</div>
+          <div class="item-price">${item.price} $</div>
+          <button class="item-buy" onclick="addToCart(${idx})">Buy</button>
+        </div>
+      `).join('');
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="catalog-container">
-        <h2>Каталог товарів</h2>
-        <div class="product-list">
-            <div class="product">
-                <img src="https://via.placeholder.com/200x120?text=Товар+1" alt="Товар 1">
-                <div class="product-title">cryptocurses</div>
-                <div class="product-price"> 429$ </div>
-                <button>Купити</button>
-            </div>
-            <div class="product">
-                <img src="https://via.placeholder.com/200x120?text=Товар+2" alt="Товар 2">
-                <div class="product-title">Товар 2</div>
-                <div class="product-price">750 грн</div>
-                <button>Купити</button>
-            </div>
-            <div class="product">
-                <img src="https://via.placeholder.com/200x120?text=Товар+3" alt="Товар 3">
-                <div class="product-title">Товар 3</div>
-                <div class="product-price">1200 грн</div>
-                <button>Купити</button>
-            </div>
-        </div>
+  <header>
+    <div style="display: flex; align-items: center; gap: 24px;">
+      <div class="logo">
+        <img src="logo.png" alt="Logo" style="width:32px; height:32px;">
+      </div>
+      <nav>
+        <a href="catalog.html">Courses</a>
+        <a href="#">About us</a>
+        <a href="#">Contacts</a>
+      </nav>
     </div>
+    <div style="display: flex; align-items: center; gap: 10px; position: relative;">
+      <a href="cart.html" class="cart-icon-link" title="Перейти до кошика" style="position:static;">
+        <svg class="cart-icon-svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="9" cy="21" r="1.5"/>
+          <circle cx="19" cy="21" r="1.5"/>
+          <path d="M2 3h2l2.4 12.3a2 2 0 0 0 2 1.7h7.2a2 2 0 0 0 2-1.7L20 6H6"/>
+        </svg>
+      </a>
+      <div class="auth-buttons">
+        <button onclick="window.location.href='register.html'">Sign up</button>
+        <button onclick="window.location.href='register.html'">Log in</button>
+      </div>
+    </div>
+  </header>
+  <section class="catalog-section">
+    <div class="catalog-title">Catalog</div>
+    <div class="catalog-list" id="catalogList"></div>
+  </section>
 </body>
 </html>
